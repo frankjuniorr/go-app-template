@@ -1,0 +1,58 @@
+name: Release
+
+# Triggered by `just release X.Y.Z`: publishes the image, deploys it to the homelab and creates the release.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        env:
+          TAG: ${{ github.ref_name }}
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: verify
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@d8b8b0de2c76b3425b71c6e5712916a2fe853613 # v1.5.0
+    with:
+      build-args: VERSION=${{ needs.verify.outputs.version }}
+      tags: |
+        type=semver,pattern={{version}}
+
+  # Skipped on the template itself; needs the HOMELAB_DEPLOY_TOKEN secret and the chart in the homelab repository.
+  deploy:
+    needs: [verify, image]
+    if: github.event.repository.name != 'go-app-template'
+    permissions: {}
+    uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@2c09e57fe10ce167091ceb0ea4704b21c8bc58d4
+    with:
+      version: ${{ needs.verify.outputs.version }}
+    secrets:
+      HOMELAB_DEPLOY_TOKEN: ${{ secrets.HOMELAB_DEPLOY_TOKEN }}
+
+  github-release:
+    needs: image
+    permissions:
+      contents: write
+    uses: frankjuniorr/github-pipelines/.github/workflows/release.yml@83ab58939a01861643da052fc12be425e8800242 # v1.2.0
+    secrets:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }} # optional: AI summary

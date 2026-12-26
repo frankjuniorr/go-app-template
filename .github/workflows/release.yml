@@ -38,10 +38,11 @@ jobs:
       tags: |
         type=semver,pattern={{version}}
 
-  # Skipped on the template itself; needs the HOMELAB_DEPLOY_TOKEN secret and the chart in the homelab repository.
+  # The homelab flow sets the HOMELAB_DEPLOY variable once the app exists in the cluster; until then this is skipped.
+  # Needs the HOMELAB_DEPLOY_TOKEN secret.
   deploy:
     needs: [verify, image]
-    if: github.event.repository.name != 'go-app-template'
+    if: vars.HOMELAB_DEPLOY == 'true'
     permissions: {}
     uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@2c09e57fe10ce167091ceb0ea4704b21c8bc58d4
     with:

@@ -5,11 +5,14 @@ non-root distroless image, CI, and a release that publishes the image and deploy
 
 ## New app
 
+The `create-app` Kestra flow of the homelab does these steps. By hand:
+
 1. Create the repository from this template and replace `go-app-template` in `go.mod`, the imports and the pages.
-2. In the homelab repository, add `k8s/<repo name>/` (library chart `k8s/charts/app`, see its README) and
+2. `just release 0.1.0` publishes the first image; the deploy job is skipped.
+3. In the homelab repository, add `k8s/<repo name>/` (library chart `k8s/charts/app`, see its README) and
    `k8s/apps/<repo name>.yaml`.
-3. Add the `HOMELAB_DEPLOY_TOKEN` secret to the repository (fine-grained token limited to the homelab
-   repository: contents and pull requests).
-4. `just release 0.1.0`.
+4. Once the app exists in the cluster, add the `HOMELAB_DEPLOY_TOKEN` secret (fine-grained token limited to the
+   homelab repository: contents and pull requests) and set the repository variable `HOMELAB_DEPLOY` to `true`.
+   Later releases then deploy by themselves.
 
 `just run`, `just test` and `just image` work locally.

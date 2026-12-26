@@ -44,7 +44,7 @@ jobs:
     needs: [verify, image]
     if: vars.HOMELAB_DEPLOY == 'true'
     permissions: {}
-    uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@2c09e57fe10ce167091ceb0ea4704b21c8bc58d4
+    uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@ff17e5b953ca509719e481b54db4280006555861 # v1.6.0
     with:
       version: ${{ needs.verify.outputs.version }}
     secrets:

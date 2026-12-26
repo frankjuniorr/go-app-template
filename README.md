@@ -3,6 +3,8 @@
 Starting point of a homelab web app in Go: `/healthz`, an About page in dark mode with the deployed version, a
 non-root distroless image, CI, and a release that publishes the image and deploys it.
 
+Derived from [template-repository](https://github.com/frankjuniorr/template-repository).
+
 ## New app
 
 The `create-app` Kestra flow of the homelab does these steps. By hand:

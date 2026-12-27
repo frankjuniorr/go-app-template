@@ -19,3 +19,9 @@ jobs:
           persist-credentials: false
       - name: Vet and test
         run: docker run --rm -v "$PWD:/src" -w /src golang:1.27-alpine sh -c 'go vet ./... && go test ./...'
+
+  dependencies:
+    permissions:
+      contents: read
+      pull-requests: write # dependency review comment
+    uses: frankjuniorr/github-pipelines/.github/workflows/dependencies.yml@6ce2e4a108c71f491f5a3e3f520ae27b8b3d614b # v1.6.2

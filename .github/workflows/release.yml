@@ -54,6 +54,6 @@ jobs:
     needs: image
     permissions:
       contents: write
-    uses: frankjuniorr/github-pipelines/.github/workflows/release.yml@83ab58939a01861643da052fc12be425e8800242 # v1.2.0
+    uses: frankjuniorr/github-pipelines/.github/workflows/release.yml@ff17e5b953ca509719e481b54db4280006555861 # v1.6.0
     secrets:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }} # optional: AI summary

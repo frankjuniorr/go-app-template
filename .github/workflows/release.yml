@@ -32,7 +32,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@89e795de21822b71b3eba190fa8060ec816d1b9d # v1.6.1
+    uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@6ce2e4a108c71f491f5a3e3f520ae27b8b3d614b # v1.6.2
     with:
       build-args: VERSION=${{ needs.verify.outputs.version }}
       tags: |
@@ -44,7 +44,7 @@ jobs:
     needs: [verify, image]
     if: vars.HOMELAB_DEPLOY == 'true'
     permissions: {}
-    uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@ff17e5b953ca509719e481b54db4280006555861 # v1.6.0
+    uses: frankjuniorr/github-pipelines/.github/workflows/deploy-homelab.yml@6ce2e4a108c71f491f5a3e3f520ae27b8b3d614b # v1.6.2
     with:
       version: ${{ needs.verify.outputs.version }}
     secrets:
@@ -54,6 +54,6 @@ jobs:
     needs: image
     permissions:
       contents: write
-    uses: frankjuniorr/github-pipelines/.github/workflows/release.yml@ff17e5b953ca509719e481b54db4280006555861 # v1.6.0
+    uses: frankjuniorr/github-pipelines/.github/workflows/release.yml@6ce2e4a108c71f491f5a3e3f520ae27b8b3d614b # v1.6.2
     secrets:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }} # optional: AI summary

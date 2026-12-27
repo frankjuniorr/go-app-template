@@ -34,6 +34,7 @@ jobs:
       attestations: write
     uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@6ce2e4a108c71f491f5a3e3f520ae27b8b3d614b # v1.6.2
     with:
+      platforms: linux/amd64
       build-args: VERSION=${{ needs.verify.outputs.version }}
       tags: |
         type=semver,pattern={{version}}

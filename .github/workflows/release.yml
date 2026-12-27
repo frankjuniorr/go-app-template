@@ -32,7 +32,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@d8b8b0de2c76b3425b71c6e5712916a2fe853613 # v1.5.0
+    uses: frankjuniorr/github-pipelines/.github/workflows/docker-publish.yml@89e795de21822b71b3eba190fa8060ec816d1b9d # v1.6.1
     with:
       build-args: VERSION=${{ needs.verify.outputs.version }}
       tags: |
